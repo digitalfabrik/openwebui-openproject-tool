@@ -4,7 +4,7 @@ An OpenWebUI tool that lets the model search and read OpenProject work packages 
 
 ## Functions
 
-- `search_tickets(query, project, status, assigned_to_me, limit)`: full-text search across subject, description and comments. `status` can be `open`, `closed` or `all`.
+- `search_tickets(query, project, status, assigned_to_me, limit)`: full-text search across subject, description and comments. `status` can be `all` (default, open and closed tickets), `open` or `closed`.
 - `read_ticket(ticket_id, include_comments)`: shows a ticket's metadata, description and comments.
 - `list_projects(query)`: lists projects and their identifiers, which you can pass to `search_tickets`.
 

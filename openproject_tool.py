@@ -120,7 +120,7 @@ class Tools:
         self,
         query: str = "",
         project: str = "",
-        status: str = "open",
+        status: str = "all",
         assigned_to_me: bool = False,
         limit: int = 10,
         __user__: dict = {},
@@ -128,21 +128,24 @@ class Tools:
     ) -> str:
         """
         Search OpenProject tickets (work packages) by text in subject, description and comments.
+        Searches both open and closed tickets by default; use the status parameter to narrow this down.
         Returns a list of matching tickets with ID, subject, project, status, assignee and link.
         Use read_ticket with an ID to get the full details of a ticket.
 
         :param query: Search text. Leave empty to list tickets matching only the other filters.
         :param project: Optional project identifier (e.g. "integreat") or numeric project ID to restrict the search to.
-        :param status: "open" (default), "closed" or "all".
+        :param status: "all" (default, open and closed tickets), "open" (only open tickets) or "closed" (only closed/resolved tickets).
         :param assigned_to_me: If true, only return tickets assigned to the current user.
         :param limit: Maximum number of results (default 10).
         """
+        status = (status or "all").strip().lower()
+        if status not in ("all", "open", "closed"):
+            return f"Invalid status '{status}'. Use 'all', 'open' or 'closed'."
         await self._status(__event_emitter__, f"Searching OpenProject for '{query}'", False)
         try:
             filters = []
             if query.strip():
                 filters.append({"search": {"operator": "**", "values": [query.strip()]}})
-            status = (status or "open").lower()
             if status == "open":
                 filters.append({"status": {"operator": "o", "values": []}})
             elif status == "closed":
